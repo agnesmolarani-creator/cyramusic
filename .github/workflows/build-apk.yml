@@ -21,10 +21,14 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build APK (FOSS debug)
-        run: ./gradlew :app:assembleFossDebug --stacktrace --no-daemon
+        run: ./gradlew :androidApp:assembleFossDebug --stacktrace --no-daemon
+
+      - name: Daftar tugas (hanya jika gagal)
+        if: failure()
+        run: ./gradlew :androidApp:tasks --all --no-daemon | grep -i assemble
 
       - name: Unggah APK
         uses: actions/upload-artifact@v4
         with:
           name: Auralis-debug-apk
-          path: app/build/outputs/apk/foss/debug/*.apk
+          path: androidApp/build/outputs/apk/**/*.apk
